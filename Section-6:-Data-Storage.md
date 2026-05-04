@@ -41,12 +41,12 @@ _Lectures 8–9; Lab: Entity Framework Core_
 
 ## 6.4 Data Serialisation: JSON vs XML
 
----|---|---
- |**JSON**|**XML**
-Verbosity|Less verbose|More verbose (opening and closing tags)
-Readability|Easy for developers to read|Very human-readable
-Web support|Native to JavaScript; default for REST APIs|Used in SOAP, older enterprise systems
-Relationships|Easy to represent via nested objects|Can be difficult (e.g. circular references)
-Best for|REST APIs, web and mobile apps|SOAP web services, config files, enterprise
+  | JSON | XML
+-- | -- | --
+Verbosity | Less verbose | More verbose (opening and closing tags)
+Readability | Easy for developers to read | Very human-readable
+Web support | Native to JavaScript; default for REST APIs | Used in SOAP, older enterprise systems
+Relationships | Easy to represent via nested objects | Can be difficult (e.g. circular references)
+Best for | REST APIs, web and mobile apps | SOAP web services, config files, enterprise
 
 _Lecture 9_
