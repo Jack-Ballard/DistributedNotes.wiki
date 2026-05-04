@@ -2,8 +2,10 @@ Welcome to the DistributedNotes wiki!
 
 # Section 1: Architecture & Network Topologies
 ## 1.1 What is a Distributed System?
-Definition: A system in which components located at networked computers communicate and coordinate solely by passing messages. Key characteristics: resource sharing, transparency (appears as a whole), concurrency is the norm, fault tolerance is critical, and scalability is essential.
-Why distribute? Efficiency (resource sharing), reliability (fault tolerance), geographical constraints, integration with legacy systems, and the ability to use specialist hardware for specific tasks.
+### Definition
+A system in which components located at networked computers communicate and coordinate solely by passing messages. Key characteristics: resource sharing, transparency (appears as a whole), concurrency is the norm, fault tolerance is critical, and scalability is essential.
+### Why distribute? 
+Efficiency (resource sharing), reliability (fault tolerance), geographical constraints, integration with legacy systems, and the ability to use specialist hardware for specific tasks.
 
 _Lectures 1–2_
 
@@ -20,8 +22,10 @@ Star | Central hub connects all endpoints | Isolates failures; easy to manage | 
 Tree / Hierarchical Star | Root hub with child hubs, each like a star | Scales well; logical hierarchy | Root failure disables tree | Enterprise LANs; cloud data centres
 Mesh | Many-to-many; each node has multiple links | Very high redundancy | Expensive; complex routing | Critical infrastructure; IoT sensor nets
 
-Ad-hoc and MANET: When topology is unknown at design time (e.g. sensor networks, self-driving cars), protocols must handle dynamic routing. Mobile Ad-hoc Networks (MANETs) add the complication of devices moving and changing their connections.
-### Exam tip - topology selection: Mesh is often the answer for high-reliability requirements (emergency services, IoT sensors). Star is the answer when central coordination is needed. A tree suits hierarchical organisations. Always justify in terms of the scenario constraints (redundancy, cost, number of nodes, mobility).
+### Ad-hoc and MANET
+When topology is unknown at design time (e.g. sensor networks, self-driving cars), protocols must handle dynamic routing. Mobile Ad-hoc Networks (MANETs) add the complication of devices moving and changing their connections.
+### Exam tip
+topology selection: Mesh is often the answer for high-reliability requirements (emergency services, IoT sensors). Star is the answer when central coordination is needed. A tree suits hierarchical organisations. Always justify in terms of the scenario constraints (redundancy, cost, number of nodes, mobility).
 _Lecture 3_
 
 
