@@ -28,4 +28,23 @@ When topology is unknown at design time (e.g. sensor networks, self-driving cars
 topology selection: Mesh is often the answer for high-reliability requirements (emergency services, IoT sensors). Star is the answer when central coordination is needed. A tree suits hierarchical organisations. Always justify in terms of the scenario constraints (redundancy, cost, number of nodes, mobility).
 _Lecture 3_
 
+# 1.3 Architectural Models
+The high-level architectural model describes the relationship between components, not the physical wiring.
+
+### Client–Server
+The most common model. **Servers **provide services; **clients **consume them. From the client’s perspective it is a 1-1 connection; from the server’s perspective it is a star. The server must be multi-threaded to handle concurrent clients.
+* Thick client: application logic on client, server provides data
+* Thin client: client is UI only, server does processing (SaaS-style)
+
+### Peer-to-Peer
+No fixed client/server distinction. Peers take on temporary roles. Provides natural redundancy. Hard to manage and audit. Good for: BitTorrent-style data distribution, direct video calls (WebRTC P2P).
+
+### Multi-tier / Microservices
+A combination of client–server and P2P. A gateway (controller) distributes work to multiple independent services. Each service can fail or scale independently.
+### Centralised vs Decentralised vs Distributed
+* Centralised: single hub, all connections go through it. Simple, easy to manage, single point of failure. Example: web server and its clients.
+* Decentralised: central hub with secondary sub-hubs that have their own connections. Shared responsibility, more resilient. Example: intranet with routers.
+* Distributed (fully): no central point; all nodes route. Most resilient, hardest to manage. Example: cryptocurrency blockchain.
+
+_Lectures 2–3, 20_
 
