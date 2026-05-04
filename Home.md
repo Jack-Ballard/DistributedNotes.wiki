@@ -61,8 +61,8 @@ One sender, one receiver. The client must know the server’s location. Simple b
 
 **Broker Pattern**
 **Purpose:** hides the location and implementation of services from both client and server.
-•**Direct broker:** finds the target, then establishes a point-to-point connection. Efficient but connections managed centrally. Example: DNS, Active Directory.
-•**Indirect broker:** all communication via the broker; it forwards messages. Adds a firewall-like protection layer. Less efficient; single bandwidth bottleneck.
+* **Direct broker:** finds the target, then establishes a point-to-point connection. Efficient but connections managed centrally. Example: DNS, Active Directory.
+* **Indirect broker:** all communication via the broker; it forwards messages. Adds a firewall-like protection layer. Less efficient; single bandwidth bottleneck.
 **Benefits:** client doesn’t need to know server location; developer doesn’t hard-code addresses; supports loose coupling.
 
 **Message Bus**
@@ -92,10 +92,10 @@ _Lectures 4–5_
 **Definition:** “A loosely-coupled architecture designed to meet the business needs of the organisation.” Components communicate via a common service bus. Each component only needs to speak one language (the bus translates).
 
 **SOA Contracts:** Service contracts (available behaviours), data contracts (data types), and message contracts (message structure) define clear public interfaces.
-•Services are independently deployable
-•Changes to one service don’t break others (if the contract is preserved)
-•Services can be reused by multiple consumers
-•Backwards compatibility is enforced by the contract
+* Services are independently deployable
+* Changes to one service don’t break others (if the contract is preserved)
+* Services can be reused by multiple consumers
+* Backwards compatibility is enforced by the contract
 
 **Microservice benefits:** each service can scale independently; failure isolation; services can be built by separate teams; easy to add new services without touching existing ones.
 
@@ -116,15 +116,15 @@ _Lecture 6_
 
 ## 2.5 Layered Architectures
 Layers separate logical concerns. Tiers are physical deployments of those layers. More layers = better separation of concerns, easier to swap components, but higher boundary cost.
-•**Presentation Layer:** UI components
-•**Business Logic Layer:** rules, validation, orchestration
-•**Data Access Layer:** database queries, ORM (e.g. Entity Framework)
-•**Data Tier:** physical database server(s)
+* **Presentation Layer:** UI components
+* **Business Logic Layer:** rules, validation, orchestration
+* **Data Access Layer:** database queries, ORM (e.g. Entity Framework)
+* **Data Tier:** physical database server(s)
 
 **MVC vs MVP vs MVVM**
-•**MVC (Model-View-Controller):** Controller handles input, updates Model, View updates from Model. Standard ASP.NET pattern.
-•**MVP (Model-View-Presenter):** Presenter mediates between View and Model. Views are more passive.
-•**MVVM (Model-View-ViewModel):** ViewModel exposes data bindings; View binds directly to ViewModel properties. Common in WPF/XAML apps.
+* **MVC (Model-View-Controller):** Controller handles input, updates Model, View updates from Model. Standard ASP.NET pattern.
+* **MVP (Model-View-Presenter):** Presenter mediates between View and Model. Views are more passive.
+* **MVVM (Model-View-ViewModel):** ViewModel exposes data bindings; View binds directly to ViewModel properties. Common in WPF/XAML apps.
 
 _Lecture 19_
 
@@ -147,16 +147,16 @@ _Lecture 7_
 ## 3.2 Resource-Oriented Architecture (ROA) & REST
 
 **REST** (Representational State Transfer) is an architectural style, not a protocol. It is built on standard HTTP principles:
-•**Uniform interface:** resources identified by URIs; manipulated via standard HTTP verbs
-•**Stateless:** every request contains all information needed
-•**Client–server separation:** UI concerns separated from data storage concerns
-•**Cacheable:** responses can be cached to improve performance
+* **Uniform interface:** resources identified by URIs; manipulated via standard HTTP verbs
+* **Stateless:** every request contains all information needed
+* **Client–server separation:** UI concerns separated from data storage concerns
+* **Cacheable:** responses can be cached to improve performance
 
 **Data Transfer Options**
-•[FromQuery]: parameter in URI query string, e.g. ?id=123. Use for simple filtering/lookups.
-•[FromBody]: data in HTTP message body, typically JSON. Use for POST/PUT with complex objects.
-•[FromRoute]: parameter embedded in URI path, e.g. /orders/{id}. Most RESTful approach.
-•[FromHeader]: from HTTP headers. Unusual for business data; used for things like auth tokens.
+* [FromQuery]: parameter in URI query string, e.g. ?id=123. Use for simple filtering/lookups.
+* [FromBody]: data in HTTP message body, typically JSON. Use for POST/PUT with complex objects.
+* [FromRoute]: parameter embedded in URI path, e.g. /orders/{id}. Most RESTful approach.
+* [FromHeader]: from HTTP headers. Unusual for business data; used for things like auth tokens.
 
 **HTTP verbs and CRUD mapping:**
 
@@ -274,16 +274,16 @@ _Lecture 11_
 **SignalR** is a Microsoft library that abstracts WebSocket connections (and fallback protocols). It enables **Remote Procedure Calls (RPC)** between server and client over a persistent, bidirectional connection.
 
 **Key Concepts**
-●**Hub:** the server-side class that clients connect to. Inherits from Microsoft.AspNetCore.SignalR.Hub
-●**Server → Client:** server calls a method on connected clients using Clients.All.SendAsync("MethodName", args)
-●**Client → Server:** client calls a server method using connection.InvokeAsync("MethodName", args)
-●**connection.On:** client registers handlers for server-initiated method calls
-●**Groups:** you can target specific groups of clients rather than all; useful for chat rooms or scoped broadcasts
+* **Hub:** the server-side class that clients connect to. Inherits from Microsoft.AspNetCore.SignalR.Hub
+* **Server → Client:** server calls a method on connected clients using Clients.All.SendAsync("MethodName", args)
+* **Client → Server:** client calls a server method using connection.InvokeAsync("MethodName", args)
+* **connection.On:** client registers handlers for server-initiated method calls
+* **Groups:** you can target specific groups of clients rather than all; useful for chat rooms or scoped broadcasts
 
 **Under the Hood**
-●**WebSockets:** preferred protocol (full-duplex over TCP); low overhead
-●**Fallbacks:** Server-Sent Events, Long Polling if WebSockets unavailable
-●**Not remoting:** SignalR is message-based (handlers called by name), not a transparent proxy like .NET Remoting
+* **WebSockets:** preferred protocol (full-duplex over TCP); low overhead
+* **Fallbacks:** Server-Sent Events, Long Polling if WebSockets unavailable
+* **Not remoting:** SignalR is message-based (handlers called by name), not a transparent proxy like .NET Remoting
 
 **Scalability Considerations**
 Each open SignalR connection consumes server memory and a thread/async context. Servers are typically capped at thousands of concurrent connections per machine. For large-scale systems, use a backplane (e.g. Redis) to share state across multiple server instances.
@@ -291,13 +291,13 @@ Each open SignalR connection consumes server memory and a thread/async context. 
 _Lecture 11; Lab: Realtime Communication with SignalR_
 
 ### 5.3 Real-Time Protocols
-●**UDP vs TCP:** real-time services prefer UDP for lower overhead (no guaranteed delivery, no ordering). TCP-based solutions add retry/acknowledgement overhead.
-●**WebRTC:** uses a STUN server to discover public IP, then establishes P2P connection. Falls back to TURN server if P2P fails. Excellent for two-party video/audio.
-●**RTP:** Real-time Transport Protocol. Adds timestamps and sequence numbers to UDP to help synchronise streams.
+* **UDP vs TCP:** real-time services prefer UDP for lower overhead (no guaranteed delivery, no ordering). TCP-based solutions add retry/acknowledgement overhead.
+* **WebRTC:** uses a STUN server to discover public IP, then establishes P2P connection. Falls back to TURN server if P2P fails. Excellent for two-party video/audio.
+* **RTP:** Real-time Transport Protocol. Adds timestamps and sequence numbers to UDP to help synchronise streams.
 
 **Synchronisation Challenges**
-●     **Timestamps:** agreed clock; sent with data so audio/video/messages can be aligned
-●     **Sequence numbers:** identifies ordering of packets; allows re-insertion of out-of-order packets
-●      **Buffers:** incoming data is buffered and played back slightly delayed to smooth over temporary slowdowns and reorder packets
-●     **Frames:** video and audio broken into equal-length frames; synchronised by frame number
-●     **Adaptive compression:** if client buffer is draining fast, reduce quality (compress more) to send less data
+* **Timestamps:** agreed clock; sent with data so audio/video/messages can be aligned
+* **Sequence numbers:** identifies ordering of packets; allows re-insertion of out-of-order packets
+* **Buffers:** incoming data is buffered and played back slightly delayed to smooth over temporary slowdowns and reorder packets
+* **Frames:** video and audio broken into equal-length frames; synchronised by frame number
+* **Adaptive compression:** if client buffer is draining fast, reduce quality (compress more) to send less data
