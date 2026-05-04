@@ -2,9 +2,9 @@ Welcome to the DistributedNotes wiki!
 
 # Section 1: Architecture & Network Topologies
 ## 1.1 What is a Distributed System?
-### Definition
+**Definition**
 A system in which components located at networked computers communicate and coordinate solely by passing messages. Key characteristics: resource sharing, transparency (appears as a whole), concurrency is the norm, fault tolerance is critical, and scalability is essential.
-### Why distribute? 
+**Why distribute? **
 Efficiency (resource sharing), reliability (fault tolerance), geographical constraints, integration with legacy systems, and the ability to use specialist hardware for specific tasks.
 
 _Lectures 1–2_
@@ -22,29 +22,127 @@ Star | Central hub connects all endpoints | Isolates failures; easy to manage | 
 Tree / Hierarchical Star | Root hub with child hubs, each like a star | Scales well; logical hierarchy | Root failure disables tree | Enterprise LANs; cloud data centres
 Mesh | Many-to-many; each node has multiple links | Very high redundancy | Expensive; complex routing | Critical infrastructure; IoT sensor nets
 
-### Ad-hoc and MANET
+**Ad-hoc and MANET**
 When topology is unknown at design time (e.g. sensor networks, self-driving cars), protocols must handle dynamic routing. Mobile Ad-hoc Networks (MANETs) add the complication of devices moving and changing their connections.
-### Exam tip
+
+**Exam tip**
 topology selection: Mesh is often the answer for high-reliability requirements (emergency services, IoT sensors). Star is the answer when central coordination is needed. A tree suits hierarchical organisations. Always justify in terms of the scenario constraints (redundancy, cost, number of nodes, mobility).
 _Lecture 3_
 
 # 1.3 Architectural Models
 The high-level architectural model describes the relationship between components, not the physical wiring.
 
-### Client–Server
+**Client–Server**
 The most common model. **Servers **provide services; **clients **consume them. From the client’s perspective it is a 1-1 connection; from the server’s perspective it is a star. The server must be multi-threaded to handle concurrent clients.
 * Thick client: application logic on client, server provides data
 * Thin client: client is UI only, server does processing (SaaS-style)
 
-### Peer-to-Peer
+**Peer-to-Peer**
 No fixed client/server distinction. Peers take on temporary roles. Provides natural redundancy. Hard to manage and audit. Good for: BitTorrent-style data distribution, direct video calls (WebRTC P2P).
 
-### Multi-tier / Microservices
+**Multi-tier / Microservices**
 A combination of client–server and P2P. A gateway (controller) distributes work to multiple independent services. Each service can fail or scale independently.
-### Centralised vs Decentralised vs Distributed
+**Centralised vs Decentralised vs Distributed**
 * Centralised: single hub, all connections go through it. Simple, easy to manage, single point of failure. Example: web server and its clients.
 * Decentralised: central hub with secondary sub-hubs that have their own connections. Shared responsibility, more resilient. Example: intranet with routers.
 * Distributed (fully): no central point; all nodes route. Most resilient, hardest to manage. Example: cryptocurrency blockchain.
 
 _Lectures 2–3, 20_
 
+## 2.2 Why Patterns?
+**Point-to-Point**
+One sender, one receiver. The client must know the server’s location. Simple but tightly coupled. Problems: both must be online simultaneously; hard to send to many receivers; hardcoded locations.
+
+**Broker Pattern**
+**Purpose:** hides the location and implementation of services from both client and server.
+•**Direct broker:** finds the target, then establishes a point-to-point connection. Efficient but connections managed centrally. Example: DNS, Active Directory.
+•**Indirect broker:** all communication via the broker; it forwards messages. Adds a firewall-like protection layer. Less efficient; single bandwidth bottleneck.
+**Benefits:** client doesn’t need to know server location; developer doesn’t hard-code addresses; supports loose coupling.
+
+**Message Bus**
+A universal connector. Applications publish/subscribe to channels on the bus. Each application needs only one adapter for the bus rather than adapters for every other application. Supports: routing, queueing (RabbitMQ, Amazon SQS), transformation, filtering.
+
+**Message structure:** Header (destination, source, type, sequence number) + Body (payload).
+
+**Pipes and Filters**
+Data passes through a sequence of filters, each performing a specific transformation. Filters are independent and replaceable. Good for pipelines (data processing, middleware). Drawback: sequential only, filters cannot skip each other, and data can grow as each filter adds metadata.
+
+_Lectures 4–5; Lab: Pipes & Filters_
+
+Pattern | What it does | Distributed use
+-- | -- | --
+Proxy | Surrogate for another object; intercepts calls | Remote proxy: client calls proxy as if calling local method; proxy handles network
+Façade | Single entry point for complex subsystem | Aggregate multiple service calls into one endpoint; move business logic off client
+Observer (Pub/Sub) | Notifies dependents when subject changes | Real-time feeds, event-driven systems, SignalR broadcasts
+Command | Encapsulates action as an object | Queue commands, send over network, decouple invoker from receiver (message queuing)
+Singleton | Only one instance at runtime | Database context, gateway managing connections to legacy systems
+Factory | Creates objects without specifying exact class | RPC: client uses factory to create proxy or local object depending on config
+
+_Lectures 4–5_
+## 2.4 Service Oriented Architecture (SOA)
+**Definition:** “A loosely-coupled architecture designed to meet the business needs of the organisation.” Components communicate via a common service bus. Each component only needs to speak one language (the bus translates).
+
+**SOA Contracts:** Service contracts (available behaviours), data contracts (data types), and message contracts (message structure) define clear public interfaces.
+•Services are independently deployable
+•Changes to one service don’t break others (if the contract is preserved)
+•Services can be reused by multiple consumers
+•Backwards compatibility is enforced by the contract
+
+**Microservice benefits:** each service can scale independently; failure isolation; services can be built by separate teams; easy to add new services without touching existing ones.
+
+**Microservice drawbacks:** complex to trace message flows across services; fault hiding (one service looks fine while another silently fails); performance cost of inter-service messaging; cold start delays if spinning up on demand.
+
+**SOA vs Microservices**
+_Lectures 4–5_
+## 2.4 Service Oriented Architecture (SOA)
+**Definition:** “A loosely-coupled architecture designed to meet the business needs of the organisation.” Components communicate via a common service bus. Each component only needs to speak one language (the bus translates).
+
+**SOA Contracts:** Service contracts (available behaviours), data contracts (data types), and message contracts (message structure) define clear public interfaces.
+•Services are independently deployable
+•Changes to one service don’t break others (if the contract is preserved)
+•Services can be reused by multiple consumers
+•Backwards compatibility is enforced by the contract
+
+**Microservice benefits:** each service can scale independently; failure isolation; services can be built by separate teams; easy to add new services without touching existing ones.
+
+**Microservice drawbacks:** complex to trace message flows across services; fault hiding (one service looks fine while another silently fails); performance cost of inter-service messaging; cold start delays if spinning up on demand.
+
+**SOA vs Microservices**
+_Lectures 4–5_
+## 2.4 Service Oriented Architecture (SOA)
+**Definition:** “A loosely-coupled architecture designed to meet the business needs of the organisation.” Components communicate via a common service bus. Each component only needs to speak one language (the bus translates).
+
+**SOA Contracts:** Service contracts (available behaviours), data contracts (data types), and message contracts (message structure) define clear public interfaces.
+•Services are independently deployable
+•Changes to one service don’t break others (if the contract is preserved)
+•Services can be reused by multiple consumers
+•Backwards compatibility is enforced by the contract
+
+**Microservice benefits:** each service can scale independently; failure isolation; services can be built by separate teams; easy to add new services without touching existing ones.
+
+**Microservice drawbacks:** complex to trace message flows across services; fault hiding (one service looks fine while another silently fails); performance cost of inter-service messaging; cold start delays if spinning up on demand.
+
+**SOA vs Microservices**
+_Lectures 4–5_
+## 2.4 Service Oriented Architecture (SOA)
+**Definition:** “A loosely-coupled architecture designed to meet the business needs of the organisation.” Components communicate via a common service bus. Each component only needs to speak one language (the bus translates).
+
+**SOA Contracts:** Service contracts (available behaviours), data contracts (data types), and message contracts (message structure) define clear public interfaces.
+•Services are independently deployable
+•Changes to one service don’t break others (if the contract is preserved)
+•Services can be reused by multiple consumers
+•Backwards compatibility is enforced by the contract
+
+**Microservice benefits:** each service can scale independently; failure isolation; services can be built by separate teams; easy to add new services without touching existing ones.
+
+**Microservice drawbacks:** complex to trace message flows across services; fault hiding (one service looks fine while another silently fails); performance cost of inter-service messaging; cold start delays if spinning up on demand.
+
+**SOA vs Microservices**
+  | SOA | Microservices
+-- | -- | --
+Service size | Large, complex multi-function services | Small, single-function services
+Integration | Enterprise-wide service bus | Independent, often coordinated by an API gateway
+Data store | Services may share databases | Each microservice owns its own data store
+Scalability | Scales entire services | Scales individual micro-functions independently
+Failure isolation | One service failure can impact bus | Only that function is affected
+Best for | Enterprise systems integrating legacy apps | Cloud-native, highly scalable products
