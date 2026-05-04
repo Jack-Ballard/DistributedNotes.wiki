@@ -1,11 +1,3 @@
-Welcome to the DistributedNotes wiki!
-
-
-
-
-
-
-
 # Section 5: Real-Time Services & SignalR
 
 ## 5.1 Real-Time vs Request-Response
