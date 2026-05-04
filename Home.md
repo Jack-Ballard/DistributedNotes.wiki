@@ -29,7 +29,7 @@ When topology is unknown at design time (e.g. sensor networks, self-driving cars
 topology selection: Mesh is often the answer for high-reliability requirements (emergency services, IoT sensors). Star is the answer when central coordination is needed. A tree suits hierarchical organisations. Always justify in terms of the scenario constraints (redundancy, cost, number of nodes, mobility).
 _Lecture 3_
 
-# 1.3 Architectural Models
+## 1.3 Architectural Models
 The high-level architectural model describes the relationship between components, not the physical wiring.
 
 **Client–Server**
@@ -48,6 +48,12 @@ A combination of client–server and P2P. A gateway (controller) distributes wor
 * Distributed (fully): no central point; all nodes route. Most resilient, hardest to manage. Example: cryptocurrency blockchain.
 
 _Lectures 2–3, 20_
+
+# Section 2: Design Patterns & Service-Oriented Architecture
+## 2.1 Why Patterns?
+Patterns encapsulate best-practice solutions to recurring problems. Choosing the right pattern affects **performance, scalability, maintainability, and security**. Frameworks also use patterns, so understanding them helps you pick the right framework.
+
+_Lectures 4–5_
 
 ## 2.2 Why Patterns?
 **Point-to-Point**
