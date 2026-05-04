@@ -13,4 +13,5 @@ The physical layout of connections between devices determines redundancy, routin
 Topology | Description | Strengths | Weaknesses | Best For
 -|-|-|-|-
 Point-to-Point | Direct single link between two nodes | Simple, fast, low latency | No redundancy; breaks if link fails | Sensor-to-sensor, direct device links
+Daisy Chain / Linear | Devices linked in a series; data passes through each | Simple to set up | Single link failure severs chain | Small sequential sensor chains
 
