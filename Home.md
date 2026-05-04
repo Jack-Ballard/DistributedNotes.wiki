@@ -201,11 +201,11 @@ Best for | Enterprise/legacy systems; strict contracts needed | Web APIs, mobile
 **Definition:** invoking a function that executes in a different process, usually on another machine. The goal is to make the remote call look and feel like a local method call.
 
 **Why RPC?**
-●     Offload computation from low-power clients to powerful servers
-●     Avoid sending all data to the client (run function where the data lives)
-●     Server caches results — same call with same parameters only executes once
-●     Prevent code reverse-engineering (critical functions stay server-side)
-●     Ensure correct resources and hardware are available for the computation
+* Offload computation from low-power clients to powerful servers
+* Avoid sending all data to the client (run function where the data lives)
+* Server caches results — same call with same parameters only executes once
+* Prevent code reverse-engineering (critical functions stay server-side)
+* Ensure correct resources and hardware are available for the computation
 
 **How RPC Works**
 1. Contract: both sides agree on function signatures, parameter types, and return types
@@ -215,11 +215,11 @@ Best for | Enterprise/legacy systems; strict contracts needed | Web APIs, mobile
 5. Unmarshalling: server decodes incoming bytes into local objects, executes function, marshals result back
 
 **RPC Drawbacks**
-●     Slower than local calls — network overhead on every call
-●     Contract changes require all clients to be updated
-●     Contracts must be exchanged before development can begin
-●     Reduces client independence — moves load to server, can hurt scalability
-●     Async programming required or client blocks waiting for response
+* Slower than local calls — network overhead on every call
+* Contract changes require all clients to be updated
+* Contracts must be exchanged before development can begin
+* Reduces client independence — moves load to server, can hurt scalability
+* Async programming required or client blocks waiting for response
 _Lecture 12_
 
 ## 4.2 gRPC
@@ -229,17 +229,17 @@ The contract file (.proto) defines services, remote functions, and message forma
 Field numbers in proto messages are used during binary encoding. They allow the parser to skip unknown fields, enabling backwards-compatible contract evolution without breaking old clients.
 
 **Advantages of gRPC**
-●     Extremely compact binary format — much smaller than JSON or XML
-●     HTTP/2 supports multiplexing (multiple calls on one connection) and server-push
-●     Language-independent — proto file compiles to C#, Java, Python, Go, etc.
-●      Auto-generated type-safe stubs reduce boilerplate
-●     **Streaming:** supports server streaming, client streaming, and bidirectional streaming
+* Extremely compact binary format — much smaller than JSON or XML
+* HTTP/2 supports multiplexing (multiple calls on one connection) and server-push
+* Language-independent — proto file compiles to C#, Java, Python, Go, etc.
+* Auto-generated type-safe stubs reduce boilerplate
+* **Streaming:** supports server streaming, client streaming, and bidirectional streaming
 
 **Disadvantages of gRPC**
-●     Binary format is not human-readable — harder to debug without tools
-●     Requires the proto file before messages can be deserialised
-●     Browser support is limited (not all browsers support HTTP/2 gRPC natively)
-●     More upfront setup than REST
+* Binary format is not human-readable — harder to debug without tools
+* Requires the proto file before messages can be deserialised
+* Browser support is limited (not all browsers support HTTP/2 gRPC natively)
+* More upfront setup than REST
 
 **gRPC vs REST vs SOAP**
 
