@@ -20,5 +20,8 @@ Star | Central hub connects all endpoints | Isolates failures; easy to manage | 
 Tree / Hierarchical Star | Root hub with child hubs, each like a star | Scales well; logical hierarchy | Root failure disables tree | Enterprise LANs; cloud data centres
 Mesh | Many-to-many; each node has multiple links | Very high redundancy | Expensive; complex routing | Critical infrastructure; IoT sensor nets
 
+Ad-hoc and MANET: When topology is unknown at design time (e.g. sensor networks, self-driving cars), protocols must handle dynamic routing. Mobile Ad-hoc Networks (MANETs) add the complication of devices moving and changing their connections.
+Exam tip - topology selection: Mesh is often the answer for high-reliability requirements (emergency services, IoT sensors). Star is the answer when central coordination is needed. A tree suits hierarchical organisations. Always justify in terms of the scenario constraints (redundancy, cost, number of nodes, mobility).
+_Lecture 3_
 
 
