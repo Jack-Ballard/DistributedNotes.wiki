@@ -301,3 +301,4 @@ _Lecture 11; Lab: Realtime Communication with SignalR_
 * **Buffers:** incoming data is buffered and played back slightly delayed to smooth over temporary slowdowns and reorder packets
 * **Frames:** video and audio broken into equal-length frames; synchronised by frame number
 * **Adaptive compression:** if client buffer is draining fast, reduce quality (compress more) to send less data
+
