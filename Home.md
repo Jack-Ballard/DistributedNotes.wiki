@@ -14,4 +14,11 @@ Topology | Description | Strengths | Weaknesses | Best For
 -|-|-|-|-
 Point-to-Point | Direct single link between two nodes | Simple, fast, low latency | No redundancy; breaks if link fails | Sensor-to-sensor, direct device links
 Daisy Chain / Linear | Devices linked in a series; data passes through each | Simple to set up | Single link failure severs chain | Small sequential sensor chains
+Ring | Circular chain; data routes both ways | One link failure OK (other route used) | Two link failures isolate nodes | High reliability linear networks
+Bus | Common shared medium; all devices receive data | Easy to add devices | Collisions; one failure affects all | Legacy LANs; broadcast networks
+Star | Central hub connects all endpoints | Isolates failures; easy to manage | Hub is single point of failure | Most modern LANs; router-based nets
+Tree / Hierarchical Star | Root hub with child hubs, each like a star | Scales well; logical hierarchy | Root failure disables tree | Enterprise LANs; cloud data centres
+Mesh | Many-to-many; each node has multiple links | Very high redundancy | Expensive; complex routing | Critical infrastructure; IoT sensor nets
+
+
 
